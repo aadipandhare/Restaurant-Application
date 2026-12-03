@@ -1,0 +1,45 @@
+.gallery-header{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top:0 ;
+}
+
+.gallery-title{
+    margin-top: 40px;
+    padding: 30px 12px 8px;
+}
+
+.gallery-title p{
+    color: #f4f0e8;
+    /* font-weight: 300; */
+    font-family: "DM Sans", sans-serif;  
+    margin: 20px 35px ;
+    justify-content: center;
+    align-items: center;
+    display: flex;      
+}
+
+.gallery-title h1{
+    margin-top: 10px;
+    font-size: 40px;
+    padding: 10px 18px;
+    color: #f4f0e8;
+}
+
+.gallery-title h2{
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    font-style: italic;
+    color: #e8b94e;
+    font-size: 20px;
+}
+
+.gallery-title span{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 18px;
+}

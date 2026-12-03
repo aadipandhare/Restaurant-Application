@@ -1,6 +1,10 @@
 @import "tailwindcss";   
 
 
-.menu-category{
-    @apply w-full h-10 border  rounded-2xl mx-5 hover:bg-[#30051F] hover:text-white
+.background{
+    @apply bg-[#2c101f] min-h-screen
+}
+
+.title{
+    @apply justify-center items-center text-[20px] font-semibold
 }

@@ -5,6 +5,7 @@ import meal from "../assets/meal.mp4";
 import logo from "../assets/logo.png";
 import thali from "../assets/thali.avif";
 import { WaveDivider } from "./../components/WaveDivider";
+import { VideoReviews } from './../components/reviews/VideoReviews';
 
 export const Home = () => {
   const features = [
@@ -170,6 +171,8 @@ export const Home = () => {
         </div>
 
       </section>
+
+      <VideoReviews/>
 
     </div>
     

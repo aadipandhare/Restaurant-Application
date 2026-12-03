@@ -24,7 +24,7 @@ const menuPages = [
         name: "Maharashtrian Thali",
         description: "A traditional spread with bhaji,amti,rice and chapati",
         price: 299,
-        image: "",
+        image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=700&q=85",
       },
       {
         name: "Pithla Bhakri",
@@ -255,12 +255,72 @@ const FlipPage = forwardRef(
               </div>
 
 
+              <div className='dish-list'>
+
+                {page.dishes.map((dish,index)=>{
+
+                  return(
+                   <>
+                      <article
+                        key={dish.name}
+                        className={`book-dish dish-${index + 1}`}
+                      >
+                      
+                      
+                      <div className='dish-image'>
+                        <img 
+                          src={dish.image}
+                          alt="dish image" 
+                          loading='lazy'
+                          />
+
+                          <span className="photo-glint" />
+                          
+                      </div>
+
+                      <div className='book-dish-copy'>
+
+                        <div className='book-dish-title'>
+                         <h3>{dish.name}</h3>
+                         <b>₹{dish.price}</b>
+                        </div>
+
+                        <p>{dish.description}</p>
+                         
+                        <span className='tag-line'>PREPARED FRESH · SHIVAJIMAYA</span>
+                      
+                      </div>
+
+                    </article>
+                    </>
+                   
+                  )
+                })}
+              </div>
 
 
+              <div className='paper-note'>
+                {page.note}
+              </div>
+
+              <div className='paper-footer'>
+                <span>THANK YOU FOR DINING WITH US</span>
+                
+                <b>{String(pageNumber).padStart(2, "0")}</b>
+              </div>
 
 
+              {pageNumber % 2 === 0 && (
 
-
+                <button
+                  className='paper-turn'
+                  onClick={turnNext}
+                  arial-label="Turn to next page"
+                >
+                Turn Page
+                <ChevronRight size={15} />
+                </button>
+              )}
 
 
             </div>
@@ -418,6 +478,18 @@ export default function MenuBook(){
               </button>
 
             </div>
+
+
+
+
+            <div className='book-hint'>
+              <p> Drag a page corner, swipe on mobile,
+                  or use the arrows to turn pages</p>
+            </div>
+
+              <div className="menu-book-footer">
+        ✦ MADE WITH LOVE · SERVED WITH PRIDE ✦
+      </div>
 
 
 

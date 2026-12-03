@@ -14,7 +14,8 @@ export const App = () => {
     <Navbar/>
       <Routes>
           <Route path="/" element={<Home/>}/>
-          <Route path="/menu" element={<Menu/>}/>
+          {/* <Route path="/menu" element={<Menu/>}/> */}
+          <Route path="/menu" element={<MenuBook/>}/>
           <Route path="/about" element={<About/>}/>
           <Route path="/gallery" element={<Gallery/>}/>
           <Route path="/book" element={<MenuBook/>}/>
