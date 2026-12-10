@@ -1,5 +1,16 @@
 name: Greeting
-on: [push, workflow_dispatch]
+# on: [push, workflow_dispatch]
+on:
+  push:
+    branches: 
+          - main
+    path-ignore:
+          - '.github/workflows/*'
+          - README.md
+
+  workflow_dispatch:
+
+
 jobs:
     test:
         runs-on: ubuntu-latest
@@ -32,43 +43,67 @@ jobs:
             # - name: Run test
             #   run: npm run test
 
-    deploy:
-          needs: test
-          runs-on : ubuntu-latest
 
-          defaults:
-              run:
-                working-directory: frontend
+    
+    
+    build:
+        needs: test
+        runs-on : ubuntu-latest
+
+        defaults:
+            run:
+              working-directory: frontend
+
+        steps:
+           - name: Checkout code
+             uses: actions/checkout@v7
+
+           - name: Install node 26
+             uses: actions/setup-node@v7
+             with:
+              node-version: 26
+              cache: npm
+              cache-dependency-path: frontend/package-lock.json
 
 
-          steps:
-              - name: Checkout code
-                uses: actions/checkout@v7
-
-              - name: Install node
-                uses: actions/setup-node@v7
-                with:
-                    node-version: 26
-                    cache: npm
-                    cache-dependency-path: frontend/package-lock.json
-
-
-
-              - name: Cache dependencies
-                uses: actions/cache@v6
-                with: 
+           - name: Cache dependencies
+             uses: actions/cache@v6
+             with: 
                   path: ~/.npm
                   key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
 
-                  
 
-              - name: Install dependencies
-                run: npm ci
-                working-directory: ./frontend
+           - name: Install dependencies
+             uses: npm ci
+
+           - name: Build Project
+             uses: npm run build 
+
+           - name: Upload Dist Artifact
+             uses: actions/upload-artifact@v7
+             with: 
+                name: dist-files
+                path: dist
+
+          
 
 
-              - name: Build Project
-                run: npm run build
+
+    deploy:
+          needs: build
+          runs-on : ubuntu-latest
+
+          steps:
+              - name: Download Dist Artifact
+                uses: actions/download-artifact@v8
+                with:
+                    name: dist-files
+                    path: dist
+
+
 
               - name: deploy
                 run: echo "Deploy succesfully"
+
+
+          
