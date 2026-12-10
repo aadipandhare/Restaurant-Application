@@ -74,11 +74,11 @@ jobs:
 
 
            - name: Install dependencies
-             uses: npm ci
+             run: npm ci
             #  working-directory: ./frontend
 
            - name: Build Project
-             uses: npm run build 
+             run: npm run build 
 
            - name: Upload Dist Artifact
              uses: actions/upload-artifact@v7
