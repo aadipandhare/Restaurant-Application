@@ -11,10 +11,10 @@ jobs:
             - name: Install node 20
               uses: actions/setup-node@04
               with:
-                  node-version: 20
+                  node-version: 26
 
             - name: Install dependencies
-              uses: npm ci
+              run: npm ci
 
             # - name: Run test
             #   run: npm run test
