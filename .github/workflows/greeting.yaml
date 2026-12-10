@@ -1,5 +1,5 @@
 name: Greeting
-on: [push, workflow_dispacth]
+on: [push, workflow_dispatch]
 jobs:
     test:
         runs-on: ubuntu-latest
