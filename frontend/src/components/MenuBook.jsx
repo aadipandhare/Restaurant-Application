@@ -1,503 +1,965 @@
-import React,{useRef, forwardRef,useState} from "react";
-import HTMLFlipBook from "react-pageflip"
-import{
-    ArrowRight,
-    ArrowLeft,
-    BookOpen,
-    ChevronRight
-} from 'lucide-react'
+import React, {
+  forwardRef,
+  useEffect,
+  useRef,
+  useState,
+  useMemo
+} from "react";
+
+import HTMLFlipBook from "react-pageflip";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import "./menu-book.css";
 
+// Sample menu data
+// const menuPages = [
+//   {
+//     pageNumber: "01",
+//     heading: "Our Specialties",
+//     subtitle: "The flavours of Maharashtra",
+//     items: [
+//       {
+//         name: "Puran Poli",
+//         description: "Traditional sweet flatbread with jaggery and lentils",
+//         price: "₹120",
+//         image:
+//           "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600",
+//         tag: "Traditional",
+//       },
+      
 
-
-const menuPages = [
-  {
-    id: 1,
-    title: "Famous Meals",
-    subtitle: "Served with chutney / salad",
-    kicker: "SHIVAJIMAYA · EST. 2012",
-    note: "A little taste of home, prepared fresh.",
-
-    dishes: [
-      {
-        name: "Maharashtrian Thali",
-        description: "A traditional spread with bhaji,amti,rice and chapati",
-        price: 299,
-        image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=700&q=85",
-      },
-      {
-        name: "Pithla Bhakri",
-        description: "Rustic gram flour curry served with fresh bhakri.",
-        price: 180,
-        image:
-          "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=700&q=85",
-      },
-      {
-        name: "Zunka Bhakri",
-        description: "A homestyle Maharashtrian favourite.",
-        price: 160,
-        image:
-          "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=700&q=85",
-      },
-    ],
-  },
+//start
+import useMenu from '../hooks/useMenu.js'
+import { getMediaUrl } from './../services/menuService';
 
 
 
-  {
-    id:2,
-    title: "Starters & Snacks",
-    subtitle: "A delicious beginning",
-    kicker: "FROM OUR KITCHEN",
-    note: "Small plates, big flavours.",
+// Each page must forward its ref to the root element
+const BookPage = forwardRef(({ children, pageNumber }, ref) => {
+  return (
+    <div className="menu-page" ref={ref}>
+      <div className="menu-page-inner">
+        <div className="menu-page-ornament menu-page-ornament-top" />
 
-    dishes:[
-        {
-            name: "Misal Pav",
-        description:
-          "Sprouted matki curry topped with farsan and onion.",
-        price: 110,
-        image:
-          "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700&q=85"
-        },
+        <div className="menu-page-content">{children}</div>
 
-          {
-        name: "Kanda Bhaji",
-        description:
-          "Crispy onion fritters served with green chutney.",
-        price: 80,
-        image:
-          "https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?w=700&q=85"
-      },
-      {
-        name: "Batata Vada",
-        description:
-          "Golden potato fritters with traditional spices.",
-        price: 70,
-        image:
-          "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=700&q=85"
-      }
-    ]
+        <div className="menu-page-footer">
+          <span className="menu-page-line" />
+          <span className="menu-page-number">{pageNumber}</span>
+          <span className="menu-page-line" />
+        </div>
 
-  },
+        <div className="menu-page-ornament menu-page-ornament-bottom" />
+      </div>
+    </div>
+  );
+});
 
+BookPage.displayName = "BookPage";
 
-   {
-    id: 3,
-    title: "Main Course",
-    subtitle: "Rich, hearty & full of flavour",
-    kicker: "THE MAIN EVENT",
-    note: "Traditional recipes made for sharing.",
-    dishes: [
-      {
-        name: "Paneer Tikka Masala",
-        description:
-          "Chargrilled paneer in creamy tomato gravy.",
-        price: 249,
-        image:
-          "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=700&q=85"
-      },
-      {
-        name: "Kolhapuri Chicken",
-        description:
-          "Bold regional curry with roasted Kolhapuri masala.",
-        price: 290,
-        image:
-          "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=700&q=85"
-      },
-      {
-        name: "Dal Tadka",
-        description:
-          "Yellow lentils tempered with garlic and cumin.",
-        price: 179,
-        image:
-          "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=700&q=85"
-      }
-    ]
-  },
+function MenuContentPage({ page }) {
+  return (
+    <>
+      <div className="menu-page-heading">
+        <span className="menu-heading-decoration">✦</span>
+        <h2>{page.heading}</h2>
+        <span className="menu-heading-decoration">✦</span>
+      </div>
 
-  {
-    id: 4,
-    title: "Rice & Biryani",
-    subtitle: "Fragrant favourites",
-    kicker: "AROMATIC & SLOW COOKED",
-    note: "Every grain carries the aroma of spices.",
-    dishes: [
-      {
-        name: "Chicken Biryani",
-        description:
-          "Aromatic basmati rice layered with spiced chicken.",
-        price: 329,
-        image:
-          "https://images.unsplash.com/photo-1563379091339-03246963d96c?w=700&q=85"
-      },
-      {
-        name: "Veg Biryani",
-        description:
-          "Basmati rice cooked with vegetables and spices.",
-        price: 229,
-        image:
-          "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=700&q=85"
-      },
-      {
-        name: "Jeera Rice",
-        description:
-          "Fluffy steamed rice with cumin and ghee.",
-        price: 119,
-        image:
-          "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=700&q=85"
-      }
-    ]
-  },
+      <p className="menu-page-subtitle">{page.subtitle}</p>
 
-  {
-    id: 5,
-    title: "Desserts",
-    subtitle: "Sweet endings",
-    kicker: "A LITTLE SOMETHING SWEET",
-    note: "A meal is never complete without dessert.",
-    dishes: [
-      {
-        name: "Puran Poli",
-        description:
-          "Sweet flatbread filled with chana dal and jaggery.",
-        price: 90,
-        image:
-          "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?w=700&q=85"
-      },
-      {
-        name: "Gulab Jamun",
-        description:
-          "Soft milk dumplings in sugar syrup.",
-        price: 80,
-        image:
-          "https://images.unsplash.com/photo-1666190092159-4b3c8b0c6a6f?w=700&q=85"
-      },
-      {
-        name: "Shrikhand",
-        description:
-          "Creamy strained yoghurt with cardamom.",
-        price: 100,
-        image:
-          "https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=700&q=85"
-      }
-    ]
-  },
+      <div className="menu-items">
+        {page.items.map((item) => {
 
-    {
-    id: 6,
-    title: "Beverages",
-    subtitle: "Sip, relax & enjoy",
-    kicker: "THE PERFECT FINISH",
-    note: "Refreshing classics to complement every meal.",
-    dishes: [
-      {
-        name: "Solkadhi",
-        description:
-          "Cooling kokum and coconut milk drink.",
-        price: 50,
-        image:
-          "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700&q=85"
-      },
-      {
-        name: "Masala Chaas",
-        description:
-          "Chilled buttermilk with cumin and herbs.",
-        price: 45,
-        image:
-          "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=700&q=85"
-      },
-      {
-        name: "Mango Lassi",
-        description:
-          "A thick and creamy mango yoghurt drink.",
-        price: 99,
-        image:
-          "https://images.unsplash.com/photo-1570696516188-ade861b84a49?w=700&q=85"
-      }
-    ]
-  }
-];
+          const imageUrl = getMediaUrl(item.image?.url);
 
+          
+          return(
+              <article className="menu-item" key={item.documentId}>
+            <div className="menu-item-image-wrap">
 
+            {imageUrl && (
 
-// book page
+              <img
+                src={imageUrl}
+                alt={item.name}
+                className="menu-item-image"
+                loading="lazy"
+              />
 
-const FlipPage = forwardRef(
-    
-    function FlipPage({page,pageNumber,turnNext}, ref){
-        
-        return (
+            )}
+              
+            </div>
 
-            <div ref={ref} className='menu-paper'>
-
-              <div  className='paper-topline'>
-                 <span>✦ SHIVAJIMAYA ✦</span>
-                 <span>स्वाद परंपरेचा</span>
+            <div className="menu-item-details">
+              <div className="menu-item-title-row">
+                <h3>{item.name}</h3>
+                <span className="menu-item-dots" />
+                <strong>₹{item.price}</strong>
               </div>
 
+              <p>{item.description}</p>
 
-              <div className='paper-heading'>
-                
-                <span className='page-kicker'>
-                  {page.kicker}
-                </span>
-
-                <h2>{page.title}</h2>
-                
-                <p>{page.subtitle}</p>
-
-                <div className='paper-rule'>
-                  ❧
-                </div>
-
-              </div>
-
-
-              <div className='dish-list'>
-
-                {page.dishes.map((dish,index)=>{
-
-                  return(
-                   <>
-                      <article
-                        key={dish.name}
-                        className={`book-dish dish-${index + 1}`}
-                      >
-                      
-                      
-                      <div className='dish-image'>
-                        <img 
-                          src={dish.image}
-                          alt="dish image" 
-                          loading='lazy'
-                          />
-
-                          <span className="photo-glint" />
-                          
-                      </div>
-
-                      <div className='book-dish-copy'>
-
-                        <div className='book-dish-title'>
-                         <h3>{dish.name}</h3>
-                         <b>₹{dish.price}</b>
-                        </div>
-
-                        <p>{dish.description}</p>
-                         
-                        <span className='tag-line'>PREPARED FRESH · SHIVAJIMAYA</span>
-                      
-                      </div>
-
-                    </article>
-                    </>
-                   
-                  )
-                })}
-              </div>
-
-
-              <div className='paper-note'>
-                {page.note}
-              </div>
-
-              <div className='paper-footer'>
-                <span>THANK YOU FOR DINING WITH US</span>
-                
-                <b>{String(pageNumber).padStart(2, "0")}</b>
-              </div>
-
-
-              {pageNumber % 2 === 0 && (
-
-                <button
-                  className='paper-turn'
-                  onClick={turnNext}
-                  arial-label="Turn to next page"
-                >
-                Turn Page
-                <ChevronRight size={15} />
-                </button>
+              {item.isFetured && (
+                <span className="menu-item-tag">Featured</span>
               )}
-
-
             </div>
-        )
+          </article>
+          )
+          
+        })}
+      </div>
+    </>
+  );
+}
+
+
+
+
+// GENERATE MENU PAGES FROM STRAPI DATA
+
+const ITEMS_PER_PAGE = 3;
+
+const generateMenuPages = (categories, menuItems) => {
+  const pages = [];
+
+  categories.forEach((category) => {
+
+    const categoryItems = menuItems.filter(
+      (item) =>
+        item.menu_category?.documentId === category.documentId
+    );
+
+    if (categoryItems.length === 0) return;
+
+    for (
+      let i = 0;
+      i < categoryItems.length;
+      i += ITEMS_PER_PAGE
+    ) {
+      const items = categoryItems.slice(
+        i,
+        i + ITEMS_PER_PAGE
+      );
+
+      pages.push({
+        id: `${category.documentId}-${i}`,
+
+        heading:
+          i === 0
+            ? category.name
+            : `${category.name} (Continued)`,
+
+        subtitle:
+          category.description ||
+          "The flavours of Maharashtra",
+
+        items,
+      });
     }
-)
+  });
+
+  return pages;
+};
 
 
 
 
-export default function MenuBook(){
-    
-    const bookRef = useRef(null)
-    const [page,setPage] = useState(0)
 
-    const [orientation,setOriention] = useState("landscape")
 
-    
-    //turn next page
-    const next = ()=>{
-      bookRef.current?.pageFlip()?.flipNext();
-    }
+// const ITEM_PER_PAGE = 3;
 
-    const prev = ()=>{
-      bookRef.current?.pageFlip()?.flipPrev();
-    }
+// const generateMenuPages = (categories=[],menuItems=[]) =>{
 
-    const jump = (index) =>{
-      bookRef.current?.pageFlip()?.flip(index);
-    }
+//   console.log(categories,menuItems)
+//   const pages = [];
 
-    const spread = Math.floor(page / 2 ) + 1;
 
+//   categories.forEach((category)=>{
+
+//     const categoryItems = menuItems.filter((item)=>{
+//         item.menu_category?.documentId === category.documentId
+//       });
+
+//       console.log(
+//       `Category: ${category.name}`,
+//       "Matched items:",
+//       categoryItems
+//     );
+
+//       if(categoryItems.length === 0){
+//         return;
+//       }
+
+
+
+//       for(let i=0; i < categoryItems.length; i += ITEM_PER_PAGE){
+
+//         const items = categoryItems.slice(
+//           i,
+//           i + ITEM_PER_PAGE
+//         );
+
+//          const isContinuation = i > 0;
+
+//       pages.push({
+
+//         id: `${category.documentId}-${i}`,
+
+//         heading: isContinuation
+//           ? `${category.name} (Continued)`
+//           : category.name,
+
+//         subtitle: category.description ||
+//           "Freshly prepared, full of flavour",
+
+//         items,
+
+//       });
+//       }
+//     })
+
+//     return pages;
+
+// }
+
+
+
+
+
+export default function MenuBook() {
+
+
+  const {categories,menuItems,loading,error, refetch} = useMenu();
+
+  // const [selectCategory,setSelectedCategory] = useState("all")
+
+
+  const bookRef = useRef(null);
+
+  const [page, setPage] = useState(0);
+  const [dimensions, setDimensions] = useState({
+    width: 470,
+    height: 620,
+    mobile: false,
+  });
+
+
+ // Generate pages dynamically
+  const menuPages = useMemo(
+    () => generateMenuPages(categories, menuItems),
+    [categories, menuItems]
+  );
+
+  console.log(menuPages)
+
+
+  useEffect(() => {
+    const updateSize = () => {
+      const mobile = window.innerWidth < 768;
+
+      setDimensions({
+        width: mobile ? 340 : 470,
+        height: mobile ? 570 : 620,
+        mobile,
+      });
+    };
+
+    updateSize();
+
+    window.addEventListener("resize", updateSize);
+    return () => window.removeEventListener("resize", updateSize);
+  }, []);
+
+  const nextPage = () => {
+    bookRef.current?.pageFlip()?.flipNext();
+  };
+
+  const previousPage = () => {
+    bookRef.current?.pageFlip()?.flipPrev();
+  };
+
+  const totalPages = menuPages.length + 2;
+  const currentSpread = Math.floor(page / 2) + 1;
+
+
+
+  // LOADING STATE
+  if(loading){
     return(
-
-      <main className='menu-book-page'>
-        <div className='menu-book-backdrop'/>
-
-         <div className='menu-book-intro'>
-            <span className='menu-book-eyebrow'>
-              ✦ A TASTE OF TRADITION ✦
-            </span>
-
-            <h1>
-              OUR <em>Menu</em>
-            </h1>
-
-            <p> Turn the pages and discover something delicious.</p>
-          </div>
-
-
-
-          {/* Book */}
-          <div className={`menu-book-stage ${orientation}`}>
-            
-            <div className='book-shadow'/>
-
-              <HTMLFlipBook
-                ref={bookRef}
-                width={470}
-                height={620}
-
-                size="stretch"
-
-                minWidth={290}
-                maxWidth={470}
-
-                minHeight={390}
-                maxHeight={620}
-
-                maxShadowOpacity={0.48}
-                showCover={false}
-                drawShadow={true}
-                flippingTime={1050}
-                usePortrait={true}
-                startPage={0}
-                autosize={true}
-                showPageCorners={true}
-                mobileScrollSupport={true}
-
-                onFlip={(event)=>{
-                  setPage(event.data)
-                }}
-
-                onChangeOrientation={(event)=>{
-                  setOriention(event.data)
-                }}
-
-                className='flipBook'  
-               >
-
-                  {menuPages.map((menu,index)=>{
-                    return(
-                    <FlipPage
-                    key={menu.id}
-                    page={menu}
-                    pageNumber={index + 1}
-                    turnNext={next}
-                  />
-
-                    )
-                })}
-                 
-              </HTMLFlipBook>
-              
-            
-
-
-
-            {/* Navigation */}
-            <div className='book-controls'>
-
-              <button
-                className='book-control'
-                onClick={prev}
-                disabled={page === 0}
-                
-                >
-                <ArrowLeft size={17}/>
-                Previous
-              </button>
-              
-
-              <div className='book-page-status'>
-                <BookOpen size={16}/>
-                
-                <span>
-                  Spread {spread} of 3
-                </span>
-
-                <div className='spread-dots'>
-                  {[0,1,2].map((number) => (
-                    <button
-                      key={number}
-                      onClick={() => jump(number * 2)}
-                      className={
-                        Math.floor(page / 2) === number ? "selected" : ""
-                      }
-                      arial-label={`Go to spread ${number + 1}`}
-                    />
-                  ))}
-
-
-                </div>
-              </div>
-
-
-              <button
-                className='book-control primary'
-                onClick={next}
-                disabled={page >= menuPages.length -2}
-              >
-                Next
-                <ArrowRight size={17}/>
-              </button>
-
-            </div>
-
-
-
-
-            <div className='book-hint'>
-              <p> Drag a page corner, swipe on mobile,
-                  or use the arrows to turn pages</p>
-            </div>
-
-              <div className="menu-book-footer">
-        ✦ MADE WITH LOVE · SERVED WITH PRIDE ✦
+        <section className="menu-book-section">
+      <div className="menu-book-intro">
+        <span className="menu-book-eyebrow">A taste of tradition</span>
+        <h1>Our Menu</h1>
+        <p>Discover the flavours and stories behind every dish.</p>
       </div>
 
 
-
-          
-          
-          
-          </div>
-      </main>
+      <div className='menu-book-loading'>
+        Preparing our menu...
+      </div>
+      </section>
     )
+  };
 
-}
+
+
+  //ERROR STATE
+   if(error){
+    return(
+        <section className="menu-book-section">
+      <div className="menu-book-intro">
+        <h1>Our Menu</h1>
+      </div>
+
+
+      <div className='menu-book-error'>
+        <p>{error}</p>
+
+        <button onClick={refetch}>
+          Try Again
+        </button>
+      </div>
+      </section>
+    )
+  };
+
+
+
+  //EMPTY MENU STATE
+    if(menuPages.length === 0 ){
+    return(
+      <section className="menu-book-section">
+      <div className="menu-book-intro">
+        <h1>Our Menu</h1>
+      </div>
+
+
+      <div className='menu-book-loading'>
+        <p> Our menu is being updated. Please visit again soon.</p>
+      </div>
+      </section>
+    )
+  };
+
+
+
+
+  return (
+    <section className="menu-book-section">
+      <div className="menu-book-intro">
+        <span className="menu-book-eyebrow">A taste of tradition</span>
+        <h1>Our Menu</h1>
+        <p>Discover the flavours and stories behind every dish.</p>
+      </div>
+
+      <div className="menu-book-stage">
+        <div className="menu-book-cover">
+          <div className="menu-book-cover-inner">
+            <HTMLFlipBook
+              key={dimensions.mobile ? "mobile" : "desktop"}
+              ref={bookRef}
+              width={dimensions.width}
+              height={dimensions.height}
+              size="fixed"
+              minWidth={dimensions.width}
+              maxWidth={dimensions.width}
+              minHeight={dimensions.height}
+              maxHeight={dimensions.height}
+              showCover={false}
+              usePortrait={dimensions.mobile}
+              startPage={0}
+              drawShadow={true}
+              flippingTime={900}
+              maxShadowOpacity={0.45}
+              mobileScrollSupport={true}
+              onFlip={(event) => setPage(event.data)}
+              className="menu-flip-book"
+            >
+              <BookPage pageNumber="01">
+                <div className="menu-welcome-page">
+                  <span className="menu-welcome-symbol">❧</span>
+                  <p className="menu-welcome-kicker">SHIVJIMAYA</p>
+                  <h2>A Taste of Maharashtra</h2>
+                  <p>
+                    Prepared with tradition, served with warmth.
+                    Explore our selection of much-loved flavours.
+                  </p>
+                  <span className="menu-welcome-bottom">
+                    Since 2012
+                  </span>
+                </div>
+              </BookPage>
+
+              {menuPages.map((menuPage,index) => (
+                <BookPage
+                  key={menuPage.id}
+                  pageNumber={String(index+2).padStart(2,"0")}
+                >
+                  <MenuContentPage page={menuPage} />
+                </BookPage>
+              ))}
+
+              <BookPage pageNumber={String(menuPages.length + 2).padStart(2,"0")}>
+                <div className="menu-welcome-page">
+                  <span className="menu-welcome-symbol">✦</span>
+                  <h2>Thank You</h2>
+                  <p>
+                    Thank you for being a part of our story.
+                    We look forward to welcoming you again.
+                  </p>
+                  <span className="menu-welcome-bottom">
+                    SHIVJIMAYA
+                  </span>
+                </div>
+              </BookPage>
+            </HTMLFlipBook>
+          </div>
+        </div>
+      </div>
+
+
+    {/* BOOK CONTROLS */}
+
+      <div className="menu-book-controls">
+        <button
+          type="button"
+          className="menu-book-nav"
+          onClick={previousPage}
+          disabled={page === 0}
+        >
+          <ChevronLeft size={17} />
+          Previous
+        </button>
+
+        <div className="menu-book-progress">
+          <span className="menu-book-spread">
+            {String(currentSpread).padStart(2, "0")}
+          </span>
+          <span className="menu-book-progress-line">
+            <span
+              style={{
+                width: `${Math.min(
+                  100,
+                  ((page + 1) / totalPages) * 100
+                )}%`,
+              }}
+            />
+          </span>
+          <span className="menu-book-total">
+            {String(Math.ceil(totalPages / 2)).padStart(2, "0")}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          className="menu-book-nav"
+          onClick={nextPage}
+          disabled={page >= totalPages - 1}
+        >
+          Next
+          <ChevronRight size={17} />
+        </button>
+      </div>
+    </section>
+  );
+} 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//start
+
+// // Sample menu data
+// const menuPages = [
+//   {
+//     pageNumber: "01",
+//     heading: "Our Specialties",
+//     subtitle: "The flavours of Maharashtra",
+//     items: [
+//       {
+//         name: "Puran Poli",
+//         description: "Traditional sweet flatbread with jaggery and lentils",
+//         price: "₹120",
+//         image:
+//           "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600",
+//         tag: "Traditional",
+//       },
+//       {
+//         name: "Misal Pav",
+//         description: "Spicy sprouted curry served with fresh pav",
+//         price: "₹160",
+//         image:
+//           "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600",
+//         tag: "Popular",
+//       },
+//       {
+//         name: "Vada Pav",
+//         description: "Mumbai-style potato fritter in a soft bun",
+//         price: "₹60",
+//         image:
+//           " ",
+//         tag: "",
+//       },
+//     ],
+//   },
+//   {
+//     pageNumber: "02",
+//     heading: "From Our Kitchen",
+//     subtitle: "Freshly prepared, full of flavour",
+//     items: [
+//       {
+//         name: "Maharashtrian Thali",
+//         description: "A traditional selection of seasonal dishes",
+//         price: "₹280",
+//         image:
+//           "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600",
+//         tag: "Chef's choice",
+//       },
+//       {
+//         name: "Paneer Masala",
+//         description: "Paneer cooked in a rich, aromatic gravy",
+//         price: "₹240",
+//         image:
+//           "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600",
+//         tag: "",
+//       },
+//       {
+//         name: "Veg Kolhapuri",
+//         description: "Mixed vegetables in a bold Kolhapuri masala",
+//         price: "₹220",
+//         image:
+//           "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600",
+//         tag: "Spicy",
+//       },
+//     ],
+//   },
+//   {
+//     pageNumber: "03",
+//     heading: "Breads & Rice",
+//     subtitle: "The perfect companions",
+//     items: [
+//       {
+//         name: "Butter Naan",
+//         description: "Soft tandoor-baked naan finished with butter",
+//         price: "₹65",
+//         image:
+//           "https://images.unsplash.com/photo-1600628422019-7f3a1b8a3b3a?w=600",
+//         tag: "",
+//       },
+//       {
+//         name: "Jeera Rice",
+//         description: "Fragrant basmati rice tempered with cumin",
+//         price: "₹150",
+//         image:
+//           "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600",
+//         tag: "",
+//       },
+//       {
+//         name: "Dal Khichdi",
+//         description: "Comforting rice and lentils with gentle spices",
+//         price: "₹180",
+//         image:
+//           "https://images.unsplash.com/photo-1547592180-85f173990554?w=600",
+//         tag: "Comfort food",
+//       },
+//     ],
+//   },
+//   {
+//     pageNumber: "04",
+//     heading: "Something Sweet",
+//     subtitle: "A little sweetness to finish",
+//     items: [
+//       {
+//         name: "Gulab Jamun",
+//         description: "Soft milk dumplings in cardamom sugar syrup",
+//         price: "₹100",
+//         image:
+//           "https://images.unsplash.com/photo-1666190094762-5c7b9e6c4b8c?w=600",
+//         tag: "Favourite",
+//       },
+//       {
+//         name: "Shrikhand",
+//         description: "Creamy strained yoghurt with saffron and cardamom",
+//         price: "₹130",
+//         image:
+//           "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600",
+//         tag: "",
+//       },
+//       {
+//         name: "Mango Mastani",
+//         description: "Rich mango milkshake topped with ice cream",
+//         price: "₹180",
+//         image:
+//           "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600",
+//         tag: "Seasonal",
+//       },
+//     ],
+//   },
+// ];
+
+// // Each page must forward its ref to the root element
+// const BookPage = forwardRef(({ children, pageNumber }, ref) => {
+//   return (
+//     <div className="menu-page" ref={ref}>
+//       <div className="menu-page-inner">
+//         <div className="menu-page-ornament menu-page-ornament-top" />
+
+//         <div className="menu-page-content">{children}</div>
+
+//         <div className="menu-page-footer">
+//           <span className="menu-page-line" />
+//           <span className="menu-page-number">{pageNumber}</span>
+//           <span className="menu-page-line" />
+//         </div>
+
+//         <div className="menu-page-ornament menu-page-ornament-bottom" />
+//       </div>
+//     </div>
+//   );
+// });
+
+// BookPage.displayName = "BookPage";
+
+// function MenuContentPage({ page }) {
+//   return (
+//     <>
+//       <div className="menu-page-heading">
+//         <span className="menu-heading-decoration">✦</span>
+//         <h2>{page.heading}</h2>
+//         <span className="menu-heading-decoration">✦</span>
+//       </div>
+
+//       <p className="menu-page-subtitle">{page.subtitle}</p>
+
+//       <div className="menu-items">
+//         {page.items.map((item) => (
+//           <article className="menu-item" key={item.name}>
+//             <div className="menu-item-image-wrap">
+//               <img
+//                 src={item.image}
+//                 alt={item.name}
+//                 className="menu-item-image"
+//                 loading="lazy"
+//               />
+//             </div>
+
+//             <div className="menu-item-details">
+//               <div className="menu-item-title-row">
+//                 <h3>{item.name}</h3>
+//                 <span className="menu-item-dots" />
+//                 <strong>{item.price}</strong>
+//               </div>
+
+//               <p>{item.description}</p>
+
+//               {item.tag && (
+//                 <span className="menu-item-tag">{item.tag}</span>
+//               )}
+//             </div>
+//           </article>
+//         ))}
+//       </div>
+//     </>
+//   );
+// }
+
+
+
+
+
+
+
+// export default function MenuBook() {
+
+
+//   // const [categories,menuitems,loading,errro] = useMenu();
+
+//   // const [selectCategory,setSelectedCategory] = useState("all")
+
+
+//   const bookRef = useRef(null);
+
+//   const [page, setPage] = useState(0);
+//   const [dimensions, setDimensions] = useState({
+//     width: 470,
+//     height: 620,
+//     mobile: false,
+//   });
+
+//   useEffect(() => {
+//     const updateSize = () => {
+//       const mobile = window.innerWidth < 768;
+
+//       setDimensions({
+//         width: mobile ? 340 : 470,
+//         height: mobile ? 570 : 620,
+//         mobile,
+//       });
+//     };
+
+//     updateSize();
+
+//     window.addEventListener("resize", updateSize);
+//     return () => window.removeEventListener("resize", updateSize);
+//   }, []);
+
+//   const nextPage = () => {
+//     bookRef.current?.pageFlip()?.flipNext();
+//   };
+
+//   const previousPage = () => {
+//     bookRef.current?.pageFlip()?.flipPrev();
+//   };
+
+//   const totalPages = menuPages.length + 2;
+//   const currentSpread = Math.floor(page / 2) + 1;
+
+//   return (
+//     <section className="menu-book-section">
+//       <div className="menu-book-intro">
+//         <span className="menu-book-eyebrow">A taste of tradition</span>
+//         <h1>Our Menu</h1>
+//         <p>Discover the flavours and stories behind every dish.</p>
+//       </div>
+
+//       <div className="menu-book-stage">
+//         <div className="menu-book-cover">
+//           <div className="menu-book-cover-inner">
+//             <HTMLFlipBook
+//               key={dimensions.mobile ? "mobile" : "desktop"}
+//               ref={bookRef}
+//               width={dimensions.width}
+//               height={dimensions.height}
+//               size="fixed"
+//               minWidth={dimensions.width}
+//               maxWidth={dimensions.width}
+//               minHeight={dimensions.height}
+//               maxHeight={dimensions.height}
+//               showCover={false}
+//               usePortrait={dimensions.mobile}
+//               startPage={0}
+//               drawShadow={true}
+//               flippingTime={900}
+//               maxShadowOpacity={0.45}
+//               mobileScrollSupport={true}
+//               onFlip={(event) => setPage(event.data)}
+//               className="menu-flip-book"
+//             >
+//               <BookPage pageNumber="01">
+//                 <div className="menu-welcome-page">
+//                   <span className="menu-welcome-symbol">❧</span>
+//                   <p className="menu-welcome-kicker">SHIVAJIMAYA</p>
+//                   <h2>A Taste of Maharashtra</h2>
+//                   <p>
+//                     Prepared with tradition, served with warmth.
+//                     Explore our selection of much-loved flavours.
+//                   </p>
+//                   <span className="menu-welcome-bottom">
+//                     Since 2012
+//                   </span>
+//                 </div>
+//               </BookPage>
+
+//               {menuPages.map((menuPage) => (
+//                 <BookPage
+//                   key={menuPage.pageNumber}
+//                   pageNumber={menuPage.pageNumber}
+//                 >
+//                   <MenuContentPage page={menuPage} />
+//                 </BookPage>
+//               ))}
+
+//               <BookPage pageNumber="05">
+//                 <div className="menu-welcome-page">
+//                   <span className="menu-welcome-symbol">✦</span>
+//                   <h2>Thank You</h2>
+//                   <p>
+//                     Thank you for being a part of our story.
+//                     We look forward to welcoming you again.
+//                   </p>
+//                   <span className="menu-welcome-bottom">
+//                     SHIVJIMAYA
+//                   </span>
+//                 </div>
+//               </BookPage>
+//             </HTMLFlipBook>
+//           </div>
+//         </div>
+//       </div>
+
+//       <div className="menu-book-controls">
+//         <button
+//           type="button"
+//           className="menu-book-nav"
+//           onClick={previousPage}
+//           disabled={page === 0}
+//         >
+//           <ChevronLeft size={17} />
+//           Previous
+//         </button>
+
+//         <div className="menu-book-progress">
+//           <span className="menu-book-spread">
+//             {String(currentSpread).padStart(2, "0")}
+//           </span>
+//           <span className="menu-book-progress-line">
+//             <span
+//               style={{
+//                 width: `${Math.min(
+//                   100,
+//                   ((page + 1) / totalPages) * 100
+//                 )}%`,
+//               }}
+//             />
+//           </span>
+//           <span className="menu-book-total">
+//             {String(Math.ceil(totalPages / 2)).padStart(2, "0")}
+//           </span>
+//         </div>
+
+//         <button
+//           type="button"
+//           className="menu-book-nav"
+//           onClick={nextPage}
+//           disabled={page >= totalPages - 1}
+//         >
+//           Next
+//           <ChevronRight size={17} />
+//         </button>
+//       </div>
+//     </section>
+//   );
+// } 

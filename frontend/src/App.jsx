@@ -5,13 +5,15 @@ import { Navbar } from './components/Navbar'
 import { About } from './pages/About';
 import { Contact } from './pages/Contact';
 import { Menu } from './pages/Menu'
-import { Gallery } from './pages/Gallery';
+import  Gallery  from './pages/Gallery'
 import MenuBook from './components/MenuBook';
+import {Footer} from './components/Footer';
 
 export const App = () => {
   return (
     <div>
     <Navbar/>
+    
       <Routes>
           <Route path="/" element={<Home/>}/>
           {/* <Route path="/menu" element={<Menu/>}/> */}
@@ -22,7 +24,9 @@ export const App = () => {
 
           <Route path="/contact" element={<Contact/>}/>
           
-        </Routes>      
+        </Routes> 
+        <Footer/>
+            
     </div>
   )
 }

@@ -1,0 +1,653 @@
+/* =========================================
+   GALLERY BOOK SECTION
+========================================= */
+
+.gallery-book-section {
+  min-height: 100vh;
+  padding: 45px 20px 40px;
+  overflow: hidden;
+  color: #f4dfb3;
+  background:
+    radial-gradient(ellipse at center, rgba(111, 41, 36, 0.3), transparent 65%),
+    linear-gradient(135deg, #26070c, #430d16 48%, #21060b);
+}
+
+.gallery-book-intro {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.gallery-book-intro > span {
+  color: #d4ae69;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.gallery-book-intro h1 {
+  margin: 7px 0;
+  color: #f1d28d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 5vw, 48px);
+}
+
+.gallery-book-intro p {
+  margin: 0;
+  color: #e4d2bb;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+}
+
+/* =========================================
+   LEATHER BOOK COVER
+========================================= */
+
+.gallery-book-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  perspective: 1800px;
+}
+
+.gallery-book-cover {
+  position: relative;
+  padding: 17px;
+  border: 2px solid #a87932;
+  border-radius: 9px;
+  background:
+    linear-gradient(135deg, #701923, #320910 50%, #6a1722);
+  box-shadow:
+    0 30px 65px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 5px rgba(222, 177, 91, 0.12),
+    inset 0 0 0 8px rgba(20, 4, 7, 0.35);
+}
+
+.gallery-book-cover::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  z-index: 2;
+  border: 1px solid rgba(222, 177, 91, 0.7);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+.gallery-book-cover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 2;
+  width: 20px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    rgba(30, 5, 9, 0.32),
+    rgba(255, 225, 169, 0.12),
+    rgba(30, 5, 9, 0.32)
+  );
+  pointer-events: none;
+}
+
+.gallery-book-cover-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.gallery-flip-book {
+  margin: auto;
+}
+
+/* =========================================
+   PARCHMENT PAGE
+========================================= */
+
+.gallery-book-page {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 15px;
+  overflow: hidden;
+  color: #43141b;
+  background:
+    radial-gradient(
+      ellipse at 15% 15%,
+      rgba(255, 255, 255, 0.35),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 85% 85%,
+      rgba(157, 104, 45, 0.12),
+      transparent 40%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(112, 76, 37, 0.025) 0,
+      rgba(112, 76, 37, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    #f0dfbd;
+}
+
+.gallery-page-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 27px 17px 18px;
+  border: 1px solid #a77b3c;
+  outline: 1px solid rgba(167, 123, 60, 0.35);
+  outline-offset: -6px;
+}
+
+.gallery-page-top-border,
+.gallery-page-bottom-border {
+  position: absolute;
+  left: 17px;
+  right: 17px;
+  height: 10px;
+  border-top: 1px solid rgba(167, 123, 60, 0.6);
+}
+
+.gallery-page-top-border {
+  top: 13px;
+}
+
+.gallery-page-bottom-border {
+  bottom: 12px;
+  border-top: 0;
+  border-bottom: 1px solid rgba(167, 123, 60, 0.6);
+}
+
+.gallery-page-content {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* =========================================
+   PAGE HEADINGS
+========================================= */
+
+.gallery-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.gallery-heading h2 {
+  margin: 0;
+  color: #681b27;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 29px;
+  text-align: center;
+}
+
+.gallery-heading span {
+  color: #a97831;
+  font-size: 20px;
+}
+
+.gallery-subtitle {
+  max-width: 340px;
+  margin: 8px auto 20px;
+  color: #654a35;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.gallery-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 8px 0 21px;
+}
+
+.gallery-section-heading h2 {
+  margin: 0;
+  color: #681b27;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  font-style: italic;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.gallery-section-heading span {
+  flex: 1;
+  max-width: 55px;
+  border-top: 1px solid #a77b3c;
+}
+
+/* =========================================
+   PHOTO GRID - TWO PAGE DESIGNS
+========================================= */
+
+.gallery-photo-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  grid-template-rows: 1.1fr 0.65fr 0.65fr;
+  gap: 8px;
+  width: 100%;
+  height: calc(100% - 92px);
+  min-height: 0;
+}
+
+/* Media cards */
+
+.gallery-media {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid #fff5e1;
+  border-radius: 7px;
+  background: #6b4930;
+  box-shadow:
+    0 3px 9px rgba(57, 30, 14, 0.2),
+    0 0 0 1px rgba(151, 105, 51, 0.35);
+  cursor: pointer;
+  text-align: left;
+}
+
+.gallery-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform 0.55s ease,
+    filter 0.55s ease;
+}
+
+.gallery-media:hover img {
+  transform: scale(1.07);
+  filter: brightness(0.82);
+}
+
+/* Left page layout */
+
+.gallery-spread-first .gallery-photo-interior {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
+
+.gallery-spread-first .gallery-photo-food-small {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.gallery-spread-first .gallery-photo-entrance {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.gallery-spread-first .gallery-photo-thali {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.gallery-spread-first .gallery-photo-video {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+/* Right page layout */
+
+.gallery-spread-second .gallery-photo-grid {
+  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-rows: 0.9fr 1.1fr;
+  height: calc(100% - 58px);
+}
+
+.gallery-spread-second .gallery-photo-statue {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.gallery-spread-second .gallery-photo-dessert {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.gallery-spread-second .gallery-photo-video-right {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.gallery-spread-second .gallery-photo-seating {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.gallery-spread-second .gallery-photo-curry {
+  grid-column: 2;
+  grid-row: 3;
+  display: none;
+}
+
+/* =========================================
+   VIDEO PLAY BUTTON
+========================================= */
+
+.gallery-play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  color: white;
+  background: rgba(0, 0, 0, 0.35);
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.gallery-media:hover .gallery-play-button {
+  transform: translate(-50%, -50%) scale(1.12);
+  background: rgba(111, 25, 33, 0.8);
+}
+
+/* =========================================
+   OPENING / CLOSING PAGE
+========================================= */
+
+.gallery-opening-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+}
+
+.gallery-opening-flourish {
+  color: #a47734;
+  font-size: 46px;
+}
+
+.gallery-opening-page h2 {
+  margin: 12px 0;
+  color: #641b27;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+}
+
+.gallery-opening-page p {
+  max-width: 250px;
+  color: #654a35;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.gallery-opening-since {
+  margin-top: 22px;
+  color: #966b32;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.gallery-closing-page h2 {
+  font-style: italic;
+}
+
+/* =========================================
+   PAGE NUMBER
+========================================= */
+
+.gallery-page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.gallery-page-footer > span {
+  width: 43px;
+  border-top: 1px solid #b08a50;
+}
+
+.gallery-page-footer b {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 28px;
+  border: 1px solid #b08a50;
+  border-radius: 50%;
+  color: #641b27;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* =========================================
+   PREVIOUS / NEXT CONTROLS
+========================================= */
+
+.gallery-book-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  margin: 28px auto 0;
+}
+
+.gallery-nav-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border: 1px solid #c79b4c;
+  border-radius: 30px;
+  color: #f4d99c;
+  background: transparent;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.gallery-nav-button:hover:not(:disabled) {
+  color: #351016;
+  background: #d9b66f;
+}
+
+.gallery-nav-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Page indicator dots */
+
+.gallery-page-indicators {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gallery-page-indicators button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid #d9b66f;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gallery-page-indicators button.active {
+  background: #d9b66f;
+  box-shadow: 0 0 8px rgba(217, 182, 111, 0.5);
+}
+
+/* =========================================
+   IMAGE / VIDEO LIGHTBOX
+========================================= */
+
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  background: rgba(15, 3, 6, 0.93);
+  backdrop-filter: blur(8px);
+}
+
+.gallery-lightbox-content {
+  width: min(900px, 90vw);
+  max-height: 85vh;
+  text-align: center;
+}
+
+.gallery-lightbox-content img,
+.gallery-lightbox-content video {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  margin: auto;
+  border: 2px solid #d1ad6a;
+  border-radius: 5px;
+  object-fit: contain;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-lightbox-content p {
+  margin-top: 12px;
+  color: #f1d8a3;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.gallery-lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #d1ad6a;
+  border-radius: 50%;
+  color: #f1d8a3;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+  .gallery-book-section {
+    padding: 35px 10px;
+  }
+
+  .gallery-book-intro {
+    margin-bottom: 23px;
+  }
+
+  .gallery-book-cover {
+    max-width: 100%;
+    padding: 9px;
+  }
+
+  .gallery-book-page {
+    padding: 9px;
+  }
+
+  .gallery-page-inner {
+    padding: 25px 12px 18px;
+  }
+
+  .gallery-heading h2 {
+    font-size: 24px;
+  }
+
+  .gallery-subtitle {
+    font-size: 11px;
+    margin-bottom: 17px;
+  }
+
+  .gallery-section-heading {
+    gap: 7px;
+    margin-bottom: 17px;
+  }
+
+  .gallery-section-heading h2 {
+    font-size: 17px;
+  }
+
+  .gallery-photo-grid {
+    gap: 6px;
+    height: calc(100% - 83px);
+  }
+
+  .gallery-spread-second .gallery-photo-grid {
+    height: calc(100% - 50px);
+  }
+
+  .gallery-media {
+    border-width: 2px;
+    border-radius: 5px;
+  }
+
+  .gallery-play-button {
+    width: 37px;
+    height: 37px;
+  }
+
+  .gallery-play-button svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .gallery-book-controls {
+    gap: 12px;
+    margin-top: 23px;
+  }
+
+  .gallery-nav-button {
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
+  .gallery-page-indicators {
+    gap: 8px;
+  }
+
+  .gallery-page-indicators button {
+    width: 8px;
+    height: 8px;
+  }
+
+  .gallery-lightbox {
+    padding: 15px;
+  }
+
+  .gallery-lightbox-close {
+    top: 15px;
+    right: 15px;
+  }
+}

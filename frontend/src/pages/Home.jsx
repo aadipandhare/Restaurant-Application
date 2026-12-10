@@ -6,6 +6,9 @@ import logo from "../assets/logo.png";
 import thali from "../assets/thali.avif";
 import { WaveDivider } from "./../components/WaveDivider";
 import { VideoReviews } from './../components/reviews/VideoReviews';
+// import MenuBook from './../extra/MenuBook';
+import MenuBook from '../components/MenuBook'
+import Gallery from './Gallery';
 
 export const Home = () => {
   const features = [
@@ -174,6 +177,9 @@ export const Home = () => {
 
       <VideoReviews/>
 
+      <MenuBook/>
+
+      <Gallery/>
     </div>
     
   );
