@@ -75,7 +75,7 @@ jobs:
 
            - name: Install dependencies
              uses: npm ci
-             working-directory: ./frontend
+            #  working-directory: ./frontend
 
            - name: Build Project
              uses: npm run build 
