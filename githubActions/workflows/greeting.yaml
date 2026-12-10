@@ -1,9 +1,20 @@
 name: Greeting
 on: push
 jobs:
-    greet:
+    test:
         runs-on: ubuntu-latest
 
         steps:
-            - name: "greet user"
-              run: echo "Hello World"
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Install node 20
+              uses: actions/setup-node@04
+              with:
+                  node-version:20
+
+            - name: Install dependencies
+              uses: npm ci
+
+            # - name: Run test
+            #   run: npm run test
