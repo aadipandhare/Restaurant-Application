@@ -8,7 +8,7 @@ jobs:
             - name: Checkout code
               uses: actions/checkout@v7
 
-            - name: Install node 20
+            - name: Install node 26
               uses: actions/setup-node@v7
               with:
                   node-version: 26
@@ -25,6 +25,11 @@ jobs:
     deploy:
 
           runs-on : ubuntu-latest
+
+          default:
+              run:
+                working-directory: frontend
+
 
           steps:
               - name: Checkout code
