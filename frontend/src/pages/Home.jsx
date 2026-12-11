@@ -111,7 +111,7 @@ export const Home = () => {
           <div className="text-center mb-12">
 
             <h1 className="text-3xl md:text-4xl font-bold text-[#30051F]">
-              Our Specialties
+              Our SPECIALITIES
             </h1>
 
             <p className="text-gray-700 mt-3">
