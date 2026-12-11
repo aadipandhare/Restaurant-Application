@@ -20,7 +20,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
-        runs: npm ci
+        run: npm ci
         working-directory: ./frontend
 
 
@@ -42,11 +42,11 @@ jobs:
             cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
-        runs: npm ci
+        run: npm ci
         working-directory: ./frontend
 
       - name: Build
-        runs: npm run build
+        run: npm run build
 
       - name: Upload Dist Artifact
         uses: actions/upload-pages-artifact@v3
